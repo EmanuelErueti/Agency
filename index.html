@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revive Pressure Co. — Restore. Reveal. Repeat.</title>
+<meta name="description" content="Premium pressure washing for driveways, siding, roofs, decks and commercial properties. Watch the dirt disappear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ RESET / TOKENS ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #0b1622;
+    --ink-2:      #10202f;
+    --ink-3:      #16293a;
+    --paper:      #f4f8fa;
+    --paper-2:    #e8eff3;
+    --aqua:       #21c4e8;
+    --aqua-deep:  #0e9fc4;
+    --aqua-soft:  rgba(33,196,232,.14);
+    --foam:       #dff5fb;
+    --text:       #dce8f0;
+    --text-dim:   #8fa6b8;
+    --text-dark:  #1c2f3f;
+    --text-dark-dim: #58707f;
+    --radius:     18px;
+    --font-display: "Sora", system-ui, sans-serif;
+    --font-body:  "Inter", system-ui, sans-serif;
+    --ease-out:   cubic-bezier(.16, 1, .3, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--ink);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display { font-family: var(--font-display); line-height: 1.08; }
+
+  img, svg { display: block; max-width: 100%; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: min(1160px, 92vw); margin-inline: auto; }
+
+  section { position: relative; }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--aqua);
+  }
+  .kicker::before {
+    content: "";
+    width: 26px; height: 2px;
+    background: var(--aqua);
+    border-radius: 2px;
+  }
+
+  .h2 {
+    font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: .5em 0 .45em;
+  }
+
+  .lead { color: var(--text-dim); font-size: clamp(1rem, 1.4vw, 1.15rem); max-width: 34em; }
+
+  /* ============ REVEAL-ON-SCROLL PRIMITIVES ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    padding: 14px 0;
+    transition: background .4s, box-shadow .4s, padding .4s;
+  }
+  .nav.is-scrolled {
+    background: rgba(11, 22, 34, .82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(223,245,251,.08);
+    padding: 10px 0;
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: .02em;
+    display: flex; align-items: center; gap: .5em;
+  }
+  .logo .drop {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--aqua), var(--aqua-deep));
+    border-radius: 8px 8px 8px 2px;
+    transform: rotate(-8deg);
+    color: #06222c;
+    font-size: .8rem;
+  }
+  .nav-links { display: flex; gap: 30px; font-size: .88rem; font-weight: 500; color: var(--text-dim); }
+  .nav-links a { transition: color .25s; }
+  .nav-links a:hover { color: var(--foam); }
+  @media (max-width: 760px) { .nav-links { display: none; } }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .6em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .95rem;
+    padding: 15px 30px;
+    border-radius: 999px;
+    border: 0;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--aqua) 0%, var(--aqua-deep) 100%);
+    color: #04202b;
+    box-shadow: 0 10px 34px -8px rgba(33,196,232,.55);
+    transition: transform .3s var(--ease-out), box-shadow .3s;
+  }
+  .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 44px -8px rgba(33,196,232,.7); }
+  .btn.small { padding: 10px 20px; font-size: .82rem; }
+  .btn.ghost {
+    background: transparent;
+    color: var(--foam);
+    box-shadow: inset 0 0 0 1.5px rgba(223,245,251,.28);
+  }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px rgba(33,196,232,.8); }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #163449 0%, var(--ink) 62%);
+  }
+
+  /* water streak loop */
+  .streaks { position: absolute; inset: 0; pointer-events: none; }
+  .streak {
+    position: absolute;
+    top: -30%;
+    width: 2px;
+    height: 46%;
+    background: linear-gradient(to bottom, transparent, rgba(150,225,245,var(--o,.28)) 45%, transparent);
+    animation: fall var(--t, 6s) linear infinite;
+    animation-delay: var(--dl, 0s);
+  }
+  @keyframes fall {
+    to { transform: translateY(290%); }
+  }
+  .mist {
+    position: absolute;
+    width: 60vw; height: 60vw;
+    max-width: 780px; max-height: 780px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(33,196,232,.12), transparent 65%);
+    filter: blur(30px);
+    animation: drift 14s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .mist.m2 { left: -18vw; top: 32%; animation-duration: 18s; animation-delay: -6s; }
+  .mist.m1 { right: -16vw; top: -12%; }
+  @keyframes drift {
+    from { transform: translate3d(0, -3%, 0) scale(1); }
+    to   { transform: translate3d(4%, 5%, 0) scale(1.12); }
+  }
+
+  .hero-inner { position: relative; z-index: 2; padding: 120px 0 90px; }
+
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .6em;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--foam);
+    background: rgba(223,245,251,.07);
+    border: 1px solid rgba(223,245,251,.14);
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin-bottom: 34px;
+  }
+  .hero .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #43e97b; box-shadow: 0 0 10px #43e97b; }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 8.4vw, 6.4rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    color: var(--foam);
+  }
+  .hero h1 .line { display: block; overflow: hidden; }
+  .hero h1 .line > span {
+    display: block;
+    transform: translateY(110%);
+    animation: rise 1s var(--ease-out) forwards;
+    animation-delay: var(--dl, 0s);
+  }
+  @keyframes rise { to { transform: none; } }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--aqua) 10%, #7ee7ff 50%, var(--aqua-deep) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero .sub {
+    margin: 26px auto 42px;
+    max-width: 36em;
+    color: var(--text-dim);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) .55s forwards;
+  }
+  .hero .cta-row {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) .75s forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 26px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: .68rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--text-dim);
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 1.3s forwards;
+  }
+  .scroll-hint .wheel {
+    width: 22px; height: 36px;
+    border: 1.5px solid rgba(223,245,251,.35);
+    border-radius: 12px;
+    position: relative;
+  }
+  .scroll-hint .wheel::after {
+    content: "";
+    position: absolute;
+    top: 6px; left: 50%;
+    width: 3px; height: 7px;
+    margin-left: -1.5px;
+    border-radius: 3px;
+    background: var(--aqua);
+    animation: wheel 1.8s ease-in-out infinite;
+  }
+  @keyframes wheel {
+    0%   { transform: translateY(0); opacity: 1; }
+    70%  { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+
+  /* ============ BEFORE / AFTER — SIGNATURE SCROLL SCENE ============ */
+  .ba { height: 340vh; }
+  .ba-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ba-head {
+    text-align: center;
+    padding: 84px 6vw 26px;
+    position: relative;
+    z-index: 5;
+  }
+  .ba-stage {
+    position: relative;
+    width: min(1060px, 92vw);
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    max-height: 62svh;
+    border-radius: calc(var(--radius) + 6px);
+    overflow: hidden;
+    box-shadow: 0 40px 90px -30px rgba(0,0,0,.65), 0 0 0 1px rgba(223,245,251,.09);
+  }
+  .ba-layer { position: absolute; inset: 0; }
+  .ba-layer svg { width: 100%; height: 100%; }
+  /* clean layer clipped by scroll progress (JS drives --wipe 0→1) */
+  .ba-clean {
+    clip-path: inset(0 calc((1 - var(--wipe, 0)) * 100%) 0 0);
+  }
+  /* the wand: vertical spray line riding the reveal edge */
+  .ba-wand {
+    position: absolute;
+    top: -4%;
+    bottom: -4%;
+    left: calc(var(--wipe, 0) * 100%);
+    width: 0;
+    z-index: 4;
+    opacity: var(--wand-o, 0);
+  }
+  .ba-wand .beam {
+    position: absolute;
+    top: 0; bottom: 0; left: -2px;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, #d9f6ff 12%, #8fe9ff 50%, #d9f6ff 88%, transparent);
+    box-shadow: 0 0 18px 4px rgba(120,225,255,.75), 0 0 60px 18px rgba(33,196,232,.35);
+    border-radius: 4px;
+  }
+  .ba-wand .spray {
+    position: absolute;
+    top: 50%; left: 0;
+    width: 130px; height: 130px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(223,247,255,.9) 0%, rgba(151,231,255,.35) 34%, transparent 68%);
+    filter: blur(2px);
+    animation: sprayPulse .5s ease-in-out infinite alternate;
+  }
+  @keyframes sprayPulse {
+    from { transform: translate(-50%, -50%) scale(.9); opacity: .8; }
+    to   { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+  }
+  .ba-label {
+    position: absolute;
+    top: 18px;
+    z-index: 5;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .72rem;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: opacity .4s;
+  }
+  .ba-label.before { right: 18px; background: rgba(30,26,20,.55); color: #cbb89a; border: 1px solid rgba(203,184,154,.3); }
+  .ba-label.after  { left: 18px;  background: rgba(6,42,54,.55);  color: #7ee7ff; border: 1px solid rgba(126,231,255,.3); }
+
+  .ba-meter {
+    width: min(1060px, 92vw);
+    margin: 22px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .ba-meter .bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(223,245,251,.12);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ba-meter .bar i {
+    display: block;
+    height: 100%;
+    width: calc(var(--wipe, 0) * 100%);
+    background: linear-gradient(90deg, var(--aqua-deep), var(--aqua));
+    border-radius: 4px;
+  }
+  .ba-meter .pct { min-width: 4.5ch; text-align: right; color: var(--foam); font-family: var(--font-display); }
+
+  /* ============ STATS STRIP ============ */
+  .stats {
+    background: var(--ink-2);
+    border-block: 1px solid rgba(223,245,251,.07);
+  }
+  .stats .wrap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 56px 0;
+    text-align: center;
+  }
+  @media (max-width: 760px) { .stats .wrap { grid-template-columns: repeat(2, 1fr); } }
+  .stat b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    color: var(--foam);
+    letter-spacing: -.02em;
+  }
+  .stat b .suffix { color: var(--aqua); }
+  .stat span { font-size: .82rem; color: var(--text-dim); letter-spacing: .06em; text-transform: uppercase; }
+
+  /* ============ SERVICES ============ */
+  .services { padding: 130px 0 120px; }
+  .services-grid {
+    margin-top: 54px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px;
+  }
+  .svc {
+    grid-column: span 2;
+    background: linear-gradient(160deg, var(--ink-3), var(--ink-2) 70%);
+    border: 1px solid rgba(223,245,251,.08);
+    border-radius: var(--radius);
+    padding: 34px 30px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .45s var(--ease-out), border-color .45s, box-shadow .45s;
+  }
+  .svc:nth-child(4), .svc:nth-child(5) { grid-column: span 3; }
+  @media (max-width: 860px) {
+    .svc, .svc:nth-child(4), .svc:nth-child(5) { grid-column: span 6; }
+  }
+  .svc:hover {
+    transform: translateY(-6px);
+    border-color: rgba(33,196,232,.45);
+    box-shadow: 0 24px 60px -24px rgba(33,196,232,.35);
+  }
+  .svc::after {
+    content: "";
+    position: absolute;
+    inset: auto -40% -60% auto;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, var(--aqua-soft), transparent 70%);
+    opacity: 0;
+    transition: opacity .5s;
+  }
+  .svc:hover::after { opacity: 1; }
+  .svc .icon {
+    width: 52px; height: 52px;
+    display: grid; place-items: center;
+    background: var(--aqua-soft);
+    border: 1px solid rgba(33,196,232,.3);
+    border-radius: 14px;
+    margin-bottom: 22px;
+    color: var(--aqua);
+  }
+  .svc h3 { font-size: 1.2rem; font-weight: 700; color: var(--foam); margin-bottom: .5em; }
+  .svc p { font-size: .93rem; color: var(--text-dim); }
+  .svc .tag {
+    position: absolute;
+    top: 26px; right: 26px;
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    background: var(--aqua-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* ============ PROCESS TIMELINE ============ */
+  .process {
+    padding: 130px 0 150px;
+    background:
+      radial-gradient(70% 50% at 100% 0%, rgba(33,196,232,.06), transparent 60%),
+      var(--ink-2);
+    border-block: 1px solid rgba(223,245,251,.07);
+  }
+  .timeline {
+    margin-top: 70px;
+    position: relative;
+    display: grid;
+    gap: 66px;
+    padding-left: 56px;
+  }
+  .timeline::before, .timeline .line-fill {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 3px;
+  }
+  .timeline::before { background: rgba(223,245,251,.1); }
+  .timeline .line-fill {
+    background: linear-gradient(to bottom, var(--aqua), var(--aqua-deep));
+    box-shadow: 0 0 16px rgba(33,196,232,.55);
+    transform-origin: top;
+    transform: scaleY(var(--fill, 0));
+  }
+  .step { position: relative; max-width: 620px; }
+  .step .node {
+    position: absolute;
+    left: -56px;
+    top: 2px;
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--ink-3);
+    border: 2px solid rgba(223,245,251,.18);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .82rem;
+    color: var(--text-dim);
+    transition: all .5s var(--ease-out);
+  }
+  .step.is-active .node {
+    background: var(--aqua);
+    border-color: var(--aqua);
+    color: #04202b;
+    box-shadow: 0 0 0 7px rgba(33,196,232,.16), 0 0 26px rgba(33,196,232,.6);
+    transform: scale(1.1);
+  }
+  .step h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    transition: color .5s;
+    display: flex; align-items: baseline; gap: .6em;
+  }
+  .step.is-active h3 { color: var(--foam); }
+  .step h3 .mini {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all .5s var(--ease-out);
+  }
+  .step.is-active h3 .mini { opacity: 1; transform: none; }
+  .step p { color: var(--text-dim); font-size: .95rem; margin-top: .5em; max-width: 44em; }
+
+  /* ============ TESTIMONIALS — horizontal on scroll ============ */
+  .proof { height: 260vh; background: var(--ink); }
+  .proof-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .proof-head { padding-bottom: 44px; }
+  .proof-track {
+    display: flex;
+    gap: 26px;
+    padding-left: max(4vw, (100vw - 1160px) / 2);
+    will-change: transform;
+    transform: translate3d(calc(var(--slide, 0) * -1px), 0, 0);
+  }
+  .tcard {
+    flex: 0 0 min(420px, 82vw);
+    background: linear-gradient(165deg, var(--ink-3), var(--ink-2));
+    border: 1px solid rgba(223,245,251,.09);
+    border-radius: var(--radius);
+    padding: 34px 32px;
+  }
+  .tcard .stars { color: #ffc24b; letter-spacing: .18em; font-size: .95rem; margin-bottom: 18px; }
+  .tcard blockquote { font-size: 1.02rem; color: var(--text); font-style: normal; }
+  .tcard .who { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+  .tcard .who .av {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .85rem;
+    color: #04202b;
+    background: linear-gradient(140deg, #7ee7ff, var(--aqua-deep));
+  }
+  .tcard .who b { display: block; font-size: .92rem; color: var(--foam); }
+  .tcard .who span { font-size: .78rem; color: var(--text-dim); }
+
+  /* ============ PRICING ============ */
+  .pricing { padding: 130px 0 140px; background: var(--ink-2); border-block: 1px solid rgba(223,245,251,.07); }
+  .price-grid {
+    margin-top: 54px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .price-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; } }
+  .plan {
+    background: var(--ink-3);
+    border: 1px solid rgba(223,245,251,.09);
+    border-radius: var(--radius);
+    padding: 38px 32px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .45s var(--ease-out), border-color .45s;
+  }
+  .plan:hover { transform: translateY(-6px); }
+  .plan.featured {
+    border-color: rgba(33,196,232,.55);
+    background: linear-gradient(170deg, rgba(33,196,232,.1), var(--ink-3) 45%);
+    box-shadow: 0 30px 70px -30px rgba(33,196,232,.4);
+  }
+  .plan .name { font-family: var(--font-display); font-weight: 700; color: var(--foam); font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+  .plan .name .pop {
+    font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
+    background: var(--aqua); color: #04202b;
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .plan .amount { margin: 18px 0 4px; font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; color: var(--foam); letter-spacing: -.02em; }
+  .plan .amount small { font-size: .95rem; font-weight: 600; color: var(--text-dim); }
+  .plan .desc { font-size: .85rem; color: var(--text-dim); margin-bottom: 26px; }
+  .plan ul { list-style: none; display: grid; gap: 12px; font-size: .9rem; margin-bottom: 34px; }
+  .plan li { display: flex; gap: 10px; align-items: flex-start; color: var(--text); }
+  .plan li::before { content: "✓"; color: var(--aqua); font-weight: 700; flex: 0 0 auto; }
+  .plan .btn { margin-top: auto; justify-content: center; }
+
+  .area-note {
+    margin-top: 46px;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--text-dim);
+  }
+  .area-note b { color: var(--foam); }
+
+  /* ============ FINAL CTA / QUOTE ============ */
+  .quote {
+    padding: 150px 0 120px;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 70% at 50% 110%, rgba(33,196,232,.16), transparent 60%),
+      var(--ink);
+  }
+  .quote-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 70px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr; gap: 50px; } }
+  .quote h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.03em; color: var(--foam); }
+  .quote h2 em { font-style: normal; color: var(--aqua); }
+  .quote .lead { margin-top: 18px; }
+  .quote .perks { margin-top: 34px; display: grid; gap: 14px; font-size: .95rem; }
+  .quote .perks div { display: flex; gap: 12px; align-items: center; color: var(--text); }
+  .quote .perks .ic {
+    width: 34px; height: 34px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: var(--aqua-soft);
+    color: var(--aqua);
+    font-size: .9rem;
+  }
+
+  .qform {
+    background: rgba(22, 41, 58, .65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(223,245,251,.12);
+    border-radius: calc(var(--radius) + 4px);
+    padding: 40px 36px;
+    box-shadow: 0 40px 90px -30px rgba(0,0,0,.6);
+  }
+  .qform h3 { font-size: 1.25rem; color: var(--foam); margin-bottom: 6px; }
+  .qform .sub { font-size: .85rem; color: var(--text-dim); margin-bottom: 26px; }
+  .qform .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 520px) { .qform .row { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 7px; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--foam);
+    background: rgba(11,22,34,.6);
+    border: 1px solid rgba(223,245,251,.14);
+    border-radius: 12px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-dim) 50%), linear-gradient(135deg, var(--text-dim) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--aqua);
+    box-shadow: 0 0 0 3px rgba(33,196,232,.18);
+  }
+  .field textarea { resize: vertical; min-height: 88px; }
+  .qform .btn { width: 100%; justify-content: center; margin-top: 8px; }
+  .qform .fine { margin-top: 14px; text-align: center; font-size: .74rem; color: var(--text-dim); }
+  .qform .sent {
+    display: none;
+    text-align: center;
+    padding: 40px 0 30px;
+  }
+  .qform.is-sent form { display: none; }
+  .qform.is-sent .sent { display: block; }
+  .qform .sent .big { font-size: 2.6rem; margin-bottom: 12px; }
+  .qform .sent h4 { font-family: var(--font-display); color: var(--foam); font-size: 1.2rem; margin-bottom: 8px; }
+  .qform .sent p { font-size: .9rem; color: var(--text-dim); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 46px 0;
+    border-top: 1px solid rgba(223,245,251,.08);
+    background: var(--ink);
+  }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: .84rem; color: var(--text-dim); }
+  footer .foot-links { display: flex; gap: 26px; }
+  footer a:hover { color: var(--foam); }
+
+  /* ============ REDUCED MOTION ============ */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .ba { height: auto; }
+    .ba-sticky { position: static; height: auto; padding-bottom: 60px; }
+    .ba-clean { clip-path: inset(0 50% 0 0); }
+    .proof { height: auto; }
+    .proof-sticky { position: static; height: auto; padding: 100px 0; }
+    .proof-track { overflow-x: auto; transform: none; padding-bottom: 20px; }
+    .timeline .line-fill { transform: none; }
+    .step .node, .step h3 { color: var(--foam); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">
+      <span class="drop">💧</span>
+      Revive&nbsp;Pressure&nbsp;Co.
+    </a>
+    <div class="nav-links">
+      <a href="#transform">Before / After</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a class="btn small" href="#quote">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="streaks" id="streaks" aria-hidden="true"></div>
+  <div class="mist m1" aria-hidden="true"></div>
+  <div class="mist m2" aria-hidden="true"></div>
+
+  <div class="hero-inner wrap">
+    <div class="badge"><span class="dot"></span> Booking spring &amp; summer slots now</div>
+    <h1>
+      <span class="line"><span style="--dl:.05s">Restore.</span></span>
+      <span class="line"><span style="--dl:.2s"><em>Reveal.</em></span></span>
+      <span class="line"><span style="--dl:.35s">Repeat.</span></span>
+    </h1>
+    <p class="sub">Premium pressure washing that makes years of grime vanish in an afternoon. Driveways, siding, roofs, decks — watch the surface you forgot you had come back to life.</p>
+    <div class="cta-row">
+      <a class="btn" href="#quote">Get My Free Quote →</a>
+      <a class="btn ghost" href="#transform">See the Transformation</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="wheel"></div>
+    Scroll to clean
+  </div>
+</header>
+
+<main>
+
+<!-- ================= BEFORE / AFTER — SIGNATURE SCENE ================= -->
+<section class="ba" id="transform" data-scene="wipe">
+  <div class="ba-sticky">
+    <div class="ba-head">
+      <span class="kicker">The Signature Moment</span>
+      <h2 class="h2">Scroll to wash it clean</h2>
+    </div>
+
+    <div class="ba-stage">
+      <!-- BEFORE (dirty) -->
+      <div class="ba-layer ba-dirty" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dirty driveway before pressure washing">
+          <defs>
+            <filter id="grime">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="7" result="n"/>
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.22  0 0 0 0 0.19  0 0 0 0 0.13  0 0 0 0.55 0"/>
+            </filter>
+            <filter id="moss">
+              <feTurbulence type="fractalNoise" baseFrequency="0.05 0.09" numOctaves="3" seed="21" result="n"/>
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.26  0 0 0 0 0.09  0 0 0 0.6 0" result="c"/>
+              <feGaussianBlur in="SourceAlpha" stdDeviation="26" result="soft"/>
+              <feComposite in="c" in2="soft" operator="in"/>
+            </filter>
+            <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6d7061"/><stop offset="1" stop-color="#8d8a74"/>
+            </linearGradient>
+            <linearGradient id="driveD" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5d564a"/><stop offset="1" stop-color="#443f36"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="470" fill="url(#skyD)"/>
+          <!-- house -->
+          <rect x="330" y="180" width="940" height="300" fill="#7a6f5c"/>
+          <polygon points="290,190 800,60 1310,190" fill="#4f463a"/>
+          <rect x="420" y="260" width="150" height="120" fill="#5c5a4d" stroke="#3e3a30" stroke-width="8"/>
+          <rect x="1030" y="260" width="150" height="120" fill="#5c5a4d" stroke="#3e3a30" stroke-width="8"/>
+          <rect x="720" y="270" width="160" height="210" fill="#4a4238" stroke="#332e26" stroke-width="8"/>
+          <!-- driveway -->
+          <polygon points="0,900 1600,900 1600,470 0,470" fill="url(#driveD)"/>
+          <line x1="0" y1="620" x2="1600" y2="608" stroke="#3a352c" stroke-width="5"/>
+          <line x1="0" y1="770" x2="1600" y2="752" stroke="#3a352c" stroke-width="5"/>
+          <line x1="400" y1="470" x2="240" y2="900" stroke="#3a352c" stroke-width="5"/>
+          <line x1="800" y1="470" x2="800" y2="900" stroke="#3a352c" stroke-width="5"/>
+          <line x1="1200" y1="470" x2="1360" y2="900" stroke="#3a352c" stroke-width="5"/>
+          <!-- stains -->
+          <rect width="1600" height="900" fill-opacity="0" filter="url(#grime)" opacity=".85"/>
+          <ellipse cx="520" cy="700" rx="260" ry="90" filter="url(#moss)"/>
+          <ellipse cx="1150" cy="590" rx="300" ry="70" filter="url(#moss)"/>
+          <ellipse cx="850" cy="820" rx="340" ry="80" filter="url(#moss)"/>
+          <ellipse cx="700" cy="380" rx="380" ry="120" filter="url(#moss)" opacity=".6"/>
+        </svg>
+      </div>
+
+      <!-- AFTER (clean) — clipped by scroll -->
+      <div class="ba-layer ba-clean" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Clean driveway after pressure washing">
+          <defs>
+            <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8fd3ec"/><stop offset="1" stop-color="#cfeef9"/>
+            </linearGradient>
+            <linearGradient id="driveC" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c9cfd4"/><stop offset="1" stop-color="#aeb6bd"/>
+            </linearGradient>
+            <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+              <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="470" fill="url(#skyC)"/>
+          <circle cx="1380" cy="120" r="64" fill="#fff3c4"/>
+          <!-- house -->
+          <rect x="330" y="180" width="940" height="300" fill="#f2ede3"/>
+          <polygon points="290,190 800,60 1310,190" fill="#7e8b96"/>
+          <rect x="420" y="260" width="150" height="120" fill="#bfe3f2" stroke="#8aa5b5" stroke-width="8"/>
+          <rect x="1030" y="260" width="150" height="120" fill="#bfe3f2" stroke="#8aa5b5" stroke-width="8"/>
+          <rect x="720" y="270" width="160" height="210" fill="#3f6f8e" stroke="#2d5069" stroke-width="8"/>
+          <!-- driveway -->
+          <polygon points="0,900 1600,900 1600,470 0,470" fill="url(#driveC)"/>
+          <line x1="0" y1="620" x2="1600" y2="608" stroke="#98a1a9" stroke-width="5"/>
+          <line x1="0" y1="770" x2="1600" y2="752" stroke="#98a1a9" stroke-width="5"/>
+          <line x1="400" y1="470" x2="240" y2="900" stroke="#98a1a9" stroke-width="5"/>
+          <line x1="800" y1="470" x2="800" y2="900" stroke="#98a1a9" stroke-width="5"/>
+          <line x1="1200" y1="470" x2="1360" y2="900" stroke="#98a1a9" stroke-width="5"/>
+          <!-- wet shine -->
+          <polygon points="0,900 700,470 900,470 300,900" fill="url(#shine)" opacity=".5"/>
+          <polygon points="900,900 1250,470 1330,470 1030,900" fill="url(#shine)" opacity=".35"/>
+        </svg>
+      </div>
+
+      <!-- spray wand at reveal edge -->
+      <div class="ba-wand" aria-hidden="true">
+        <div class="beam"></div>
+        <div class="spray"></div>
+      </div>
+
+      <span class="ba-label before">Before</span>
+      <span class="ba-label after">After</span>
+    </div>
+
+    <div class="ba-meter" aria-hidden="true">
+      <span>Grime removed</span>
+      <div class="bar"><i></i></div>
+      <span class="pct" id="wipePct">0%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat reveal" style="--d:0"><b><span data-count="2400">0</span><span class="suffix">+</span></b><span>Surfaces restored</span></div>
+    <div class="stat reveal" style="--d:1"><b><span data-count="4000">0</span><span class="suffix"> PSI</span></b><span>Commercial-grade power</span></div>
+    <div class="stat reveal" style="--d:2"><b><span data-count="12">0</span><span class="suffix"> yrs</span></b><span>In business</span></div>
+    <div class="stat reveal" style="--d:3"><b>4.9<span class="suffix">★</span></b><span>Average rating</span></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="kicker reveal">What We Wash</span>
+    <h2 class="h2 reveal" style="--d:1">Every surface, brought back<br>to day-one clean.</h2>
+    <p class="lead reveal" style="--d:2">Soft wash for the delicate stuff, high pressure for the stubborn stuff — always the right tool, never damage.</p>
+
+    <div class="services-grid">
+      <div class="svc reveal" style="--d:0">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L10 4 h4 L20 20"/><path d="M7 14 h10"/><path d="M5.5 17.5 h13"/></svg></div>
+        <h3>Driveways &amp; Concrete</h3>
+        <p>Oil stains, tire marks and years of gray gone — crisp expansion lines and concrete that looks freshly poured.</p>
+      </div>
+      <div class="svc reveal" style="--d:1">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 4 l9 7"/><path d="M5 10 v10 h14 V10"/><path d="M5 14 h14 M5 17 h14"/></svg></div>
+        <h3>Siding &amp; Exteriors</h3>
+        <p>Gentle soft-wash chemistry lifts algae, mildew and cobwebs off vinyl, brick, stucco and painted wood.</p>
+      </div>
+      <div class="svc reveal" style="--d:2">
+        <span class="tag">Soft Wash</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 L12 4 l10 9"/><path d="M6 9.5 V6 h3"/></svg></div>
+        <h3>Roof Cleaning</h3>
+        <p>Black streaks are algae eating your shingles. Our no-pressure treatment removes them and slows regrowth.</p>
+      </div>
+      <div class="svc reveal" style="--d:3">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 h18 M3 14 h18 M3 18 h18"/><path d="M5 10 V7 M12 10 V5 M19 10 V7"/></svg></div>
+        <h3>Decks, Fences &amp; Patios</h3>
+        <p>Wood-safe pressure and brighteners that strip the gray weathering and bring the original grain back — ready for stain or sealer, or just ready for summer.</p>
+      </div>
+      <div class="svc reveal" style="--d:4">
+        <span class="tag">Scheduled Plans</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 V8 l6-4 v17 M10 21 h10 V10 h-10"/><path d="M13 13 h1.5 M16.5 13 H18 M13 16.5 h1.5 M16.5 16.5 H18"/></svg></div>
+        <h3>Commercial Properties</h3>
+        <p>Storefronts, sidewalks, parking decks, dumpster pads and fleet washing — after-hours scheduling, COI on file, and recurring maintenance plans that keep you inspection-ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="process" data-scene="timeline">
+  <div class="wrap">
+    <span class="kicker reveal">How It Works</span>
+    <h2 class="h2 reveal" style="--d:1">Four steps to the reveal.</h2>
+
+    <div class="timeline" id="timeline">
+      <div class="line-fill" aria-hidden="true"></div>
+
+      <div class="step" data-step>
+        <div class="node">1</div>
+        <h3>Book <span class="mini">· 2 minutes</span></h3>
+        <p>Request a quote online or by phone. We price from satellite measurements and photos — no awkward walk-around sales visit required.</p>
+      </div>
+      <div class="step" data-step>
+        <div class="node">2</div>
+        <h3>Inspect <span class="mini">· Day of service</span></h3>
+        <p>Your technician walks the property with you, checks surfaces and fragile spots, and locks in the exact plan before a single drop is sprayed.</p>
+      </div>
+      <div class="step" data-step>
+        <div class="node">3</div>
+        <h3>Wash <span class="mini">· The satisfying part</span></h3>
+        <p>Commercial equipment, surface-matched pressure, and eco-friendly detergents. We protect plants, pets and paint while the grime lets go.</p>
+      </div>
+      <div class="step" data-step>
+        <div class="node">4</div>
+        <h3>Reveal <span class="mini">· The before/after</span></h3>
+        <p>Final walkthrough together, side-by-side photos, and a 100% satisfaction guarantee — if a spot's not right, we re-wash it free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOCIAL PROOF ================= -->
+<section class="proof" data-scene="slide">
+  <div class="proof-sticky">
+    <div class="wrap proof-head">
+      <span class="kicker">Word Gets Around</span>
+      <h2 class="h2">4.9 stars. 600+ reviews.<br>Zero gray driveways.</h2>
+    </div>
+
+    <div class="proof-track" id="proofTrack">
+      <div class="tcard">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“I genuinely didn't know our driveway was white. I thought it was just… gray. Watched them work for an hour like it was TV.”</blockquote>
+        <div class="who"><div class="av">MK</div><div><b>Melissa K.</b><span>Driveway + walkway</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Roof streaks gone, siding looks brand new, and they were done before lunch. The before/after photos they sent are unreal.”</blockquote>
+        <div class="who"><div class="av">DR</div><div><b>Dan R.</b><span>Whole-home exterior</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Our deck was headed for the demo list. After their wash and brighten treatment we just re-stained it instead. Saved us thousands.”</blockquote>
+        <div class="who"><div class="av">SP</div><div><b>Sara P.</b><span>Deck restoration</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“They handle all six of our retail locations quarterly. Sidewalks spotless, zero disruption, one invoice. Easiest vendor we have.”</blockquote>
+        <div class="who"><div class="av">JT</div><div><b>James T.</b><span>Commercial maintenance plan</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Quoted from photos in 20 minutes, showed up on time, and the patio looks better than the day we moved in. Instant repeat customer.”</blockquote>
+        <div class="who"><div class="av">AL</div><div><b>Aisha L.</b><span>Patio + fence</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <span class="kicker reveal">Simple Pricing</span>
+    <h2 class="h2 reveal" style="--d:1">Know the number before we knock.</h2>
+    <p class="lead reveal" style="--d:2">Flat, honest starting prices. Exact quote confirmed from photos or satellite measurement — never a surprise on the invoice.</p>
+
+    <div class="price-grid">
+      <div class="plan reveal" style="--d:0">
+        <div class="name">The Refresh</div>
+        <div class="amount">$149<small> +</small></div>
+        <p class="desc">Driveway or patio — the classic satisfying clean.</p>
+        <ul>
+          <li>Driveway, patio or walkway</li>
+          <li>Pre-treatment for oil &amp; rust spots</li>
+          <li>Crisp edge &amp; expansion-line detail</li>
+          <li>Before/after photo set</li>
+        </ul>
+        <a class="btn ghost" href="#quote">Start Here</a>
+      </div>
+
+      <div class="plan featured reveal" style="--d:1">
+        <div class="name">The Full Reveal <span class="pop">Most Popular</span></div>
+        <div class="amount">$399<small> +</small></div>
+        <p class="desc">Whole-home exterior — our signature package.</p>
+        <ul>
+          <li>Complete siding soft wash</li>
+          <li>Driveway + walkways included</li>
+          <li>Gutters &amp; fascia brightened</li>
+          <li>Windows rinsed spot-free</li>
+          <li>100% satisfaction guarantee</li>
+        </ul>
+        <a class="btn" href="#quote">Get My Quote</a>
+      </div>
+
+      <div class="plan reveal" style="--d:2">
+        <div class="name">The Estate</div>
+        <div class="amount">Custom</div>
+        <p class="desc">Large properties, roofs &amp; commercial contracts.</p>
+        <ul>
+          <li>Roof soft-wash treatment</li>
+          <li>Decks, fences &amp; outbuildings</li>
+          <li>Commercial &amp; HOA scheduling</li>
+          <li>Quarterly maintenance plans</li>
+        </ul>
+        <a class="btn ghost" href="#quote">Request Walkthrough</a>
+      </div>
+    </div>
+
+    <p class="area-note reveal">Proudly serving <b>the greater metro area</b> — 30-mile radius, no travel fees. Not sure you're in range? <a href="#quote" style="color:var(--aqua)">Ask us</a> — we probably are.</p>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA + QUOTE FORM ================= -->
+<section class="quote" id="quote">
+  <div class="wrap quote-grid">
+    <div>
+      <span class="kicker reveal">Your Turn</span>
+      <h2 class="reveal" style="--d:1">Ready to see what's<br>under the <em>grime?</em></h2>
+      <p class="lead reveal" style="--d:2">Send a few details and we'll reply with a firm quote — usually within the hour. No site visit, no pressure (except the 4,000 PSI kind).</p>
+      <div class="perks">
+        <div class="reveal" style="--d:3"><span class="ic">⚡</span> Quotes in under 60 minutes, 7 days a week</div>
+        <div class="reveal" style="--d:4"><span class="ic">🛡</span> Licensed, insured &amp; satisfaction-guaranteed</div>
+        <div class="reveal" style="--d:5"><span class="ic">🌿</span> Plant-safe, pet-safe, eco-friendly detergents</div>
+      </div>
+    </div>
+
+    <div class="qform reveal" style="--d:2" id="qform">
+      <form id="quoteForm" novalidate>
+        <h3>Get your free quote</h3>
+        <p class="sub">Takes about 60 seconds. Zero obligation.</p>
+        <div class="row">
+          <div class="field">
+            <label for="fName">Name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="Jordan Smith" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone</label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 014-0199" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fAddress">Property address</label>
+          <input id="fAddress" name="address" type="text" autocomplete="street-address" placeholder="123 Maple St" required>
+        </div>
+        <div class="field">
+          <label for="fService">What needs washing?</label>
+          <select id="fService" name="service">
+            <option>Driveway / concrete</option>
+            <option>House siding</option>
+            <option>Roof</option>
+            <option>Deck / fence / patio</option>
+            <option>Whole-home package</option>
+            <option>Commercial property</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fNotes">Anything we should know? <span style="text-transform:none;letter-spacing:0;opacity:.7">(optional)</span></label>
+          <textarea id="fNotes" name="notes" placeholder="Oil stains, moss on the north side, gate code…"></textarea>
+        </div>
+        <button class="btn" type="submit">Send My Quote Request →</button>
+        <p class="fine">We reply fast and never share your info.</p>
+      </form>
+      <div class="sent" role="status">
+        <div class="big">✅</div>
+        <h4>Request received!</h4>
+        <p>We're on it — expect your quote within the hour.<br>Get ready for the reveal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="drop">💧</span> Revive Pressure Co.</a>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#quote">Quote</a>
+      <a href="tel:+15550140199">(555) 014-0199</a>
+    </div>
+    <span>© 2026 Revive Pressure Co. · Licensed &amp; insured</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Hero water streaks ---------- */
+  var streaks = document.getElementById("streaks");
+  if (streaks && !reduceMotion) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement("span");
+      s.className = "streak";
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.setProperty("--t", (4 + Math.random() * 5).toFixed(2) + "s");
+      s.style.setProperty("--dl", (-Math.random() * 8).toFixed(2) + "s");
+      s.style.setProperty("--o", (0.1 + Math.random() * 0.3).toFixed(2));
+      s.style.width = (Math.random() < 0.25 ? 3 : Math.random() < 0.6 ? 2 : 1) + "px";
+      frag.appendChild(s);
+    }
+    streaks.appendChild(frag);
+  }
+
+  /* ---------- Nav state ---------- */
+  var nav = document.getElementById("nav");
+  function navState() {
+    nav.classList.toggle("is-scrolled", window.scrollY > 40);
+  }
+
+  /* ---------- Reveal on scroll (staggered) ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- Counters ---------- */
+  var counters = document.querySelectorAll("[data-count]");
+  var countersDone = false;
+  function runCounters() {
+    if (countersDone) return;
+    var first = counters[0];
+    if (!first) return;
+    var r = first.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.92) return;
+    countersDone = true;
+    counters.forEach(function (el) {
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      if (reduceMotion) { el.textContent = target.toLocaleString(); return; }
+      var t0 = null;
+      var dur = 1600;
+      function tick(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---------- Scroll-linked scenes ---------- */
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  // progress of a tall section through the viewport: 0 when its top hits
+  // the top of the screen, 1 when its bottom leaves the sticky window
+  function sceneProgress(el) {
+    var rect = el.getBoundingClientRect();
+    var total = rect.height - window.innerHeight;
+    if (total <= 0) return 1;
+    return clamp01(-rect.top / total);
+  }
+
+  var baSection = document.querySelector('[data-scene="wipe"]');
+  var wipePct = document.getElementById("wipePct");
+  var timelineSection = document.querySelector('[data-scene="timeline"]');
+  var timeline = document.getElementById("timeline");
+  var steps = document.querySelectorAll("[data-step]");
+  var proofSection = document.querySelector('[data-scene="slide"]');
+  var proofTrack = document.getElementById("proofTrack");
+
+  function updateScenes() {
+    navState();
+    runCounters();
+    if (reduceMotion) return;
+
+    /* Before/after wipe — hold at 0 for the first 12% so the scene settles,
+       finish by 88% so the clean image gets a beat on screen */
+    if (baSection) {
+      var raw = sceneProgress(baSection);
+      var wipe = clamp01((raw - 0.12) / 0.76);
+      baSection.style.setProperty("--wipe", wipe.toFixed(4));
+      baSection.style.setProperty("--wand-o", (wipe > 0.005 && wipe < 0.995) ? 1 : 0);
+      if (wipePct) wipePct.textContent = Math.round(wipe * 100) + "%";
+    }
+
+    /* Timeline fill + step activation */
+    if (timelineSection && timeline) {
+      var tRect = timeline.getBoundingClientRect();
+      var anchor = window.innerHeight * 0.62;
+      var fill = clamp01((anchor - tRect.top) / tRect.height);
+      timeline.style.setProperty("--fill", fill.toFixed(4));
+      steps.forEach(function (st) {
+        var sRect = st.getBoundingClientRect();
+        st.classList.toggle("is-active", sRect.top < anchor);
+      });
+    }
+
+    /* Horizontal testimonial slide */
+    if (proofSection && proofTrack) {
+      var p = sceneProgress(proofSection);
+      var overflow = proofTrack.scrollWidth - window.innerWidth;
+      if (overflow > 0) {
+        proofTrack.style.setProperty("--slide", (p * (overflow + 60)).toFixed(1));
+      }
+    }
+  }
+
+  var raf = null;
+  function onScroll() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = null;
+      updateScenes();
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateScenes();
+
+  /* ---------- Quote form ---------- */
+  var form = document.getElementById("quoteForm");
+  var qbox = document.getElementById("qform");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var required = form.querySelectorAll("[required]");
+      var ok = true;
+      required.forEach(function (f) {
+        var empty = !f.value.trim();
+        f.style.borderColor = empty ? "#ff7a6b" : "";
+        if (empty) ok = false;
+      });
+      if (ok) qbox.classList.add("is-sent");
+    });
+  }
+})();
+</script>
+</body>
+</html>
